@@ -42,7 +42,7 @@ The client (Bellaj Global Agency) gave very little information:
 - **Easy to use for people who are not good with the internet.**
 - **Helpful for the business**, not just good-looking. Think broadly about the customer.
 - **Feedback round 2:** the footer was "too safe", so make it bolder. Centre some headings for variety. Make the forms better. When a country is clicked, show a real photo of that country (e.g. Washington, D.C. for the USA).
-- **Feedback round 3:** make the bottom Call/WhatsApp buttons livelier. Make the giant gold "BELLAJ" visible on phones. Use the credit "Designed and created by BENCO".
+- **Feedback round 3:** make the bottom Call/WhatsApp buttons livelier. Make the giant gold "BELLAJ" visible on phones. Use the credit "Designed and created by BENCO". (Changed to "RyanTech" on 8 Dec 2026.)
 - **Open idea from Bencollins:** maybe use school or campus photos instead of (or as well as) city photos. Our advice: keep city landmarks in the country section, because they answer "where will I live?". Add student or campus photos to the 5 steps. Use real university photos **only** for schools Bellaj actually works with, otherwise it looks like a false promise.
 
 ---

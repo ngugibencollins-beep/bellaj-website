@@ -33,7 +33,7 @@ Everything loads locally (fonts, map data, libraries). Nothing is fetched from o
 - Brand colours from the logo: royal blue (#1442c8, deep #0a2786), gold (#e6a91f, light #f7cd5b), silver, ice white (#eef3fd).
 - The idea: the logo's globe comes alive. Hero = spinning gold-on-blue globe, an orbit ring like the logo's swoosh, flights from Nairobi to the six cities, and the graduate standing in front.
 - The logo itself is never changed. The header and footer use the emblem + wordmark side by side on a white card.
-- Section order: hero with a flag bar, then 5 steps (a plane moves along the line as you scroll), compare countries (photo + facts), 4-question quiz, document checklist, trust tips (dark grid band), FAQ, contact (ways to reach + "what happens next" + call-back form), then the footer (flight line, link columns, giant gold BELLAJ, "Designed and created by BENCO").
+- Section order: hero with a flag bar, then 5 steps (a plane moves along the line as you scroll), compare countries (photo + facts), 4-question quiz, document checklist, trust tips (dark grid band), FAQ, contact (ways to reach + "what happens next" + call-back form), then the footer (flight line, link columns, giant gold BELLAJ, "Designed and created by RyanTech").
 - The mobile contact dock (Call + WhatsApp) slides up after the hero buttons scroll out of view.
 - Animations: hero load sequence, globe, journey plane, country photo fade-in, quiz and checklist feedback, the dock's shine and pulse. All of them turn off with prefers-reduced-motion.
 
