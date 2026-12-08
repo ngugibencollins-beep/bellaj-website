@@ -481,7 +481,8 @@ input, textarea { caret-color: var(--royal); }
 }
 .footer-base { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 22px 0 26px; border-top: 1px solid rgba(255, 255, 255, .12); font-size: 14px; color: #9fb2e8; }
 .footer-base p:nth-child(2) { margin-right: auto; margin-left: 24px; }
-.benco { color: var(--gold-light); font-family: var(--head); }
+.benco { color: var(--gold-light); font-family: var(--head); font-weight: 700; text-decoration: underline; text-decoration-color: rgba(247, 205, 91, .45); text-underline-offset: 3px; display: inline-block; padding: 12px 2px; margin: -12px 0; }
+.benco:hover { text-decoration-color: currentColor; }
 .to-top { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(180deg, var(--gold-light), var(--gold)); transition: transform .2s ease; }
 .to-top:hover { transform: translateY(-3px); }
 .to-top svg { width: 22px; height: 22px; fill: var(--ink); }
