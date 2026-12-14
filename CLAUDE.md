@@ -20,6 +20,11 @@ Many visitors are not comfortable with the internet: big buttons (44px or more),
 - `study-abroad.html`: the old home page (countries, quiz, checklist). Words in js/data.js. The notes below about flags, quiz and checklist are about this page.
 - Roles are kinds of jobs, never "open jobs". Do not name countries they recruit for until the client lists them.
 
+## Layout rules from Bencollins (15 Dec 2026)
+- Do not leave the right side of the screen empty on laptops. Content is up to 1400px wide; use the full width, or centre it.
+- Centre headings and groups such as executive search and the mission. Leave space only where it is needed.
+- The two start buttons must invite a tap: the chosen one is gold with a tick, the other is solid white. Anyone in the world should understand the page.
+
 ## Stack
 Plain HTML, CSS and JavaScript. No build step, no framework.
 Open index.html directly, or use the VS Code Live Server extension. Deploy the folder as it is to Cloudflare Pages.
