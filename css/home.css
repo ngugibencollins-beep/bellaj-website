@@ -1,0 +1,208 @@
+/* ==========================================
+   BELLAJ GLOBAL AGENCY - HOME.CSS
+   Only the recruitment home page. Colours, fonts, buttons, header,
+   steps, FAQ, contact, footer and chat come from style.css.
+   IDEA   Two doors (need work / hiring) and one staff badge that keeps
+          changing jobs. The badge is the one playful thing on the page.
+   ========================================== */
+
+/* Two doors: show the words for one kind of visitor at a time */
+body[data-mode="work"] [data-for="hire"],
+body[data-mode="hire"] [data-for="work"] { display: none; }
+[hidden] { display: none !important; }
+
+/* ---------- Hero ---------- */
+.doors { display: inline-flex; padding: 5px; border-radius: 999px; background: rgba(4, 18, 80, .42); border: 1px solid rgba(255, 255, 255, .22); }
+.doors button {
+  min-height: 48px; padding: 10px 24px; border: 0; border-radius: 999px; background: transparent; color: #e3eaff;
+  font: 700 17px/1.2 var(--body); cursor: pointer; transition: background-color .2s ease, color .2s ease;
+}
+.doors button[aria-pressed="true"] { background: var(--white); color: var(--ink); }
+.hero-jobs h1 { max-width: 11.5em; }
+
+.switched .hero-jobs * { animation-name: none; }
+.switched .hero-jobs .badge { animation-name: sway; }
+.switched .hero-jobs .spark { animation-name: twinkle; }
+
+/* He stands inside the ring: his sides and feet fade into the blue */
+.hero-worker {
+  position: absolute; z-index: 3; right: -2%; bottom: -2%; width: 57%; height: auto;
+  filter: drop-shadow(0 18px 34px rgba(3, 14, 60, .5));
+  -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent 99%);
+  mask-image: linear-gradient(180deg, #000 80%, transparent 99%);
+}
+
+/* The staff badge, hanging from its strap */
+.badge {
+  position: absolute; z-index: 4; left: 2%; top: 43%; width: clamp(124px, 25%, 156px); padding: 24px 10px 12px;
+  border-radius: 16px; background: var(--white); color: var(--ink); text-align: center;
+  box-shadow: 0 26px 44px -16px rgba(2, 10, 50, .75);
+  transform-origin: 50% -170px; animation: sway 7s ease-in-out infinite;
+}
+.badge::before {
+  content: ""; position: absolute; left: 50%; bottom: calc(100% - 13px); width: 15px; height: 178px; transform: translateX(-50%);
+  background: linear-gradient(90deg, #c3cce0, #fff 45%, #dbe2f0); border-radius: 0 0 3px 3px;
+  -webkit-mask-image: linear-gradient(0deg, #000 55%, transparent); mask-image: linear-gradient(0deg, #000 55%, transparent);
+}
+.badge-slot { position: absolute; left: 50%; top: 9px; width: 34px; height: 7px; margin-left: -17px; border-radius: 9px; background: var(--royal-deep); }
+.badge img { width: 100%; height: auto; aspect-ratio: 10 / 8; object-fit: cover; border-radius: 9px; }
+.badge b { display: block; margin: 10px 0 8px; font: 700 15px/1.2 var(--head); transition: opacity .2s ease; }
+.badge > img:not(.badge-logo) { transition: opacity .2s ease; }
+.badge.flip b, .badge.flip > img:not(.badge-logo) { opacity: 0; }
+.badge .badge-logo { width: 72px; aspect-ratio: auto; margin: 0 auto; border-radius: 0; }
+@keyframes sway { 0%, 100% { transform: rotate(-2.4deg); } 50% { transform: rotate(2.4deg); } }
+
+/* Big search box, half over the next section */
+.finder {
+  position: relative; z-index: 5; max-width: 1240px; margin: 8px auto 0; transform: translateY(50%);
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px 24px;
+  padding: 18px 24px; border-radius: 22px; background: var(--white); color: var(--ink); box-shadow: var(--shadow);
+}
+.finder label { font: 600 20px/1.25 var(--head); }
+.finder-box { display: flex; gap: 8px; }
+.finder input, .role-search input {
+  flex: 1; width: 100%; min-height: 54px; padding: 10px 18px; border-radius: 14px; border: 2px solid #b9c6e4; background: var(--white);
+  font: 500 17px/1.3 var(--body); color: var(--ink); -webkit-appearance: none; appearance: none;
+}
+.finder input::placeholder, .role-search input::placeholder { color: #5b6889; }
+.finder input:focus, .role-search input:focus { border-color: var(--royal); outline: 3px solid rgba(20, 66, 200, .18); outline-offset: 0; }
+.finder .btn { border-radius: 14px; }
+.finder-try { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 15px; color: var(--muted); }
+.finder-try button {
+  min-height: 44px; padding: 8px 10px; border: 0; background: none; color: var(--royal); font: 700 16px var(--body); cursor: pointer;
+  text-decoration: underline; text-decoration-color: rgba(20, 66, 200, .35); text-underline-offset: 4px;
+}
+.finder-try button:hover { text-decoration-color: currentColor; }
+
+/* ---------- Job picker ---------- */
+#roles { padding-top: calc(clamp(64px, 8vw, 112px) + 56px); }
+.role-search { position: relative; display: flex; align-items: center; max-width: 520px; margin-bottom: 24px; }
+.role-search svg { position: absolute; left: 18px; width: 22px; height: 22px; fill: var(--royal); pointer-events: none; }
+.role-search input { padding-left: 52px; padding-right: 84px; }
+.role-search input::-webkit-search-cancel-button { display: none; }
+.role-search button { position: absolute; right: 6px; min-height: 44px; padding: 8px 14px; border: 0; background: none; color: var(--royal); font: 700 16px var(--body); cursor: pointer; }
+
+.trades { display: grid; grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); column-gap: clamp(24px, 4vw, 56px); grid-auto-rows: min-content; }
+.trade { display: contents; }
+.trade-btn {
+  grid-column: 1; display: flex; align-items: center; gap: 16px; width: 100%; min-height: 72px; padding: 8px 14px 8px 8px;
+  border: 0; border-radius: 18px; background: transparent; color: var(--ink); text-align: left; cursor: pointer;
+  font: 600 17px/1.3 var(--head); transition: background-color .2s ease, color .2s ease;
+}
+.trade-btn img { width: 56px; height: 56px; border-radius: 14px; object-fit: cover; flex: none; }
+.trade-btn span { flex: 1; }
+.trade-btn:hover { background: var(--ice); }
+.trade-btn[aria-expanded="true"] { background: var(--royal); color: var(--white); }
+.trade-btn i { display: none; }
+.trade-panel { grid-column: 2; grid-row: 1 / span 9; }
+.trade-photo { width: 100%; height: clamp(220px, 25vw, 330px); object-fit: cover; object-position: 50% 30%; border-radius: 26px; margin-bottom: 24px; }
+.roles { display: flex; flex-wrap: wrap; gap: 10px; }
+.role {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 10px 18px 10px 12px; border-radius: 14px;
+  border: 2px solid #c6d2ec; background: var(--white); color: var(--ink); font: 600 16px/1.25 var(--body); text-align: left; cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease, transform .15s ease;
+}
+.role:hover { border-color: var(--royal); }
+.role:active { transform: scale(.97); }
+.role-box { width: 24px; height: 24px; border-radius: 7px; border: 2px solid #9fb0d8; display: grid; place-items: center; flex: none; background: var(--white); }
+.role-box svg { width: 16px; height: 16px; fill: none; stroke: var(--ink); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.role[aria-pressed="true"] { background: #fff4d3; border-color: var(--gold); }
+.role[aria-pressed="true"] .role-box { background: var(--gold-light); border-color: var(--gold-deep); }
+.role[aria-pressed="true"] .role-box svg { opacity: 1; }
+.role-results { min-height: 260px; }
+.role-results h3 { margin-bottom: 16px; }
+.role-results p { color: var(--muted); margin: -6px 0 16px; }
+.role-note { margin-top: 28px; color: var(--muted); font-size: 15.5px; max-width: 640px; }
+
+/* What you picked, ready to send */
+.tray {
+  position: sticky; z-index: 20; bottom: 20px; margin: 24px 0 -64px; display: flex; align-items: center; gap: 12px;
+  max-width: 900px; padding: 12px 12px 12px 22px; border-radius: 22px; background: var(--royal-ink); color: var(--white);
+  box-shadow: 0 24px 48px -18px rgba(4, 18, 72, .7); visibility: hidden; opacity: 0; transform: translateY(16px);
+  transition: opacity .2s ease, transform .3s var(--ease-out), visibility 0s linear .3s;
+}
+.tray.show { visibility: visible; opacity: 1; transform: none; transition: opacity .2s ease, transform .3s var(--ease-out), visibility 0s; }
+.tray div { flex: 1; }
+.tray b { display: block; font: 600 14px/1.3 var(--body); color: #c3d0f7; }
+.tray div span { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; font-weight: 700; line-height: 1.35; }
+.tray > button { min-height: 48px; padding: 8px 12px; border: 0; background: none; color: var(--white); font: 700 16px var(--body); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.tray .btn { flex: none; }
+
+/* ---------- Executive search ---------- */
+.exec { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); background: var(--royal-ink); color: var(--white); }
+.exec-photo { position: relative; min-height: 100%; }
+.exec-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.exec-copy { padding: clamp(64px, 8vw, 112px) var(--gutter-r) clamp(64px, 8vw, 112px) clamp(32px, 6vw, 88px); max-width: 860px; }
+.exec-copy > p { margin-top: 18px; max-width: 560px; color: #d6e0ff; font-size: 18px; }
+.exec-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 40px; margin: 40px 0 44px; }
+.exec-list dt { font: 600 19px/1.25 var(--head); color: var(--gold-light); }
+.exec-list dd { margin: 8px 0 0; color: #d6e0ff; font-size: 16px; }
+
+/* ---------- About ---------- */
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36px, 5vw, 64px) clamp(32px, 7vw, 104px); }
+.about-big { grid-column: 1 / -1; font: 700 clamp(34px, 5.6vw, 76px)/1.05 var(--head); letter-spacing: -.035em; color: var(--royal); text-wrap: balance; max-width: 15em; }
+.about-text { color: var(--muted); font-size: 18px; max-width: 34em; }
+.about-text h3 { color: var(--ink); margin: 28px 0 8px; }
+.about-services h3 { margin-bottom: 10px; }
+.about-services ul { list-style: none; margin: 0; padding: 0; }
+.about-services li { padding: 14px 0; border-bottom: 1px solid var(--line); font-weight: 600; font-size: 18px; line-height: 1.4; }
+.about-services li:last-child { border-bottom: 0; }
+
+/* ---------- Study abroad: the only gold field on the page ---------- */
+.study { background: linear-gradient(100deg, #f9d56d, var(--gold)); color: var(--ink); padding: 44px var(--gutter-r) 0 var(--gutter-l); overflow: hidden; }
+.study-in { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
+.study img { width: 100%; height: auto; align-self: end; }
+.study-in > div { padding-bottom: 44px; }
+.study p { margin: 14px 0 26px; font-size: 18px; font-weight: 500; max-width: 30em; }
+
+/* ---------- Big screens and TVs ---------- */
+@media (min-width: 1800px) {
+  .hero-jobs .hero-inner, .finder, .header-bar { max-width: 1440px; }
+  .hero-jobs .hero-stage { max-width: 760px; }
+  .hero-jobs h1 { font-size: 80px; }
+}
+
+/* ---------- Tablets and phones ---------- */
+@media (max-width: 1180px) {
+  .finder { grid-template-columns: minmax(0, 1fr); }
+  #roles { padding-top: calc(clamp(64px, 8vw, 112px) + 100px); }
+}
+@media (max-width: 960px) {
+  .hero-jobs h1 { max-width: none; }
+  .hero-jobs .hero-stage { margin-top: 0; }
+  .trades { grid-template-columns: minmax(0, 1fr); }
+  .trade { display: block; border-bottom: 1px solid var(--line); }
+  .trade-btn { padding: 12px 4px; border-radius: 0; }
+  .trade-btn:hover { background: none; }
+  .trade-btn[aria-expanded="true"] { background: none; color: var(--royal); }
+  .trade-btn i { display: block; position: relative; width: 36px; height: 36px; border-radius: 50%; background: var(--ice); flex: none; }
+  .trade-btn i::before, .trade-btn i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 2.5px; border-radius: 2px; background: var(--royal); transform: translate(-50%, -50%); }
+  .trade-btn i::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .25s ease; }
+  .trade-btn[aria-expanded="true"] i::after { transform: translate(-50%, -50%); }
+  .trade-panel { padding: 4px 0 24px; }
+  .trade-photo { height: clamp(180px, 42vw, 320px); border-radius: 20px; margin-bottom: 16px; }
+  .tray { bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .exec { grid-template-columns: minmax(0, 1fr); }
+  .exec-photo { min-height: 0; height: clamp(220px, 46vw, 400px); }
+  .exec-copy { padding: 48px var(--gutter-r) 64px var(--gutter-l); }
+  .about { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .doors { display: flex; }
+  .doors button { flex: 1; padding: 10px 8px; }
+  .finder { padding: 18px; }
+  .finder-box .btn { padding: 12px 16px; }
+  .finder-try { gap: 0 2px; font-size: 0; }
+  .finder-try button { padding: 8px 12px 8px 0; }
+  .role { font-size: 15.5px; padding-right: 14px; }
+  /* One slim line: tapping a job again removes it, so no Clear button here */
+  .tray { padding: 8px 8px 8px 18px; }
+  .tray > button { display: none; }
+  .tray .btn { padding: 12px 18px; }
+  .tray .btn .more { display: none; }
+  .exec-list { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .study-in { grid-template-columns: 116px minmax(0, 1fr); gap: 18px; }
+  .study h2 { font-size: 24px; }
+  .study p { font-size: 16.5px; margin: 10px 0 18px; }
+  .study .btn { padding: 12px 18px; font-size: 16px; }
+}

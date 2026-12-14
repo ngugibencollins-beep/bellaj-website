@@ -147,7 +147,7 @@ window.BELLAJ = {
     ["Are there scholarships for Kenyan students?", "Yes, but places are limited, so apply early. Well-known ones include Chevening in the UK (for master's), DAAD in Germany and the Mastercard Foundation Scholars Program, plus scholarships from the universities themselves. We help you find the ones you qualify for."],
     ["I don't have a passport yet. Can I still start?", "Yes. Come and see us and we will start with your plan and your school choices. Apply for your passport on eCitizen as soon as you can, because you need it for applications and the visa."],
     ["What happens if my visa is refused?", "Don't panic. The refusal letter says why. Bring it to us: we go through the reasons with you and help you decide whether to fix the gaps and apply again."],
-    ["Where is your office?", "We are at Luther House, University Way, Nairobi. Call 0717 741 400 before you come and we will be ready to meet you."],
+    ["Where is your office?", "We are at Luther Plaza, Ground Floor, Nyerere Road, Nairobi. Call 0717 741 400 before you come and we will be ready to meet you."],
   ],
 
   // Topics in the chat helper (bottom-right on PC, "Chat with us" on phones)
@@ -156,7 +156,7 @@ window.BELLAJ = {
     { label: "Fees and my budget", msg: "Hello Bellaj, I would like to know what studying abroad costs. My budget per year is about: " },
     { label: "Which documents do I need?", msg: "Hello Bellaj, please tell me which documents I need to start my application." },
     { label: "Help with my student visa", msg: "Hello Bellaj, I need help with my student visa." },
-    { label: "Book a visit to your office", msg: "Hello Bellaj, I would like to visit your office at Luther House. When can I come?" },
+    { label: "Book a visit to your office", msg: "Hello Bellaj, I would like to visit your office at Luther Plaza. When can I come?" },
     { label: "I am a parent or sponsor", msg: "Hello Bellaj, I am a parent or sponsor. I would like to understand how you help students study abroad." },
   ],
 

@@ -3,16 +3,22 @@
 Read `docs/HANDOVER.md` first. It has the full history: what the client gave us, everything Bencollins asked for, each section and why it exists, facts and sources, image licences, the change rounds, and open questions.
 
 ## The client
-Bellaj Global Agency, a study-abroad agency at Luther House, University Way, Nairobi.
-Phone/WhatsApp 0717 741 400, email bellajglobalagency@gmail.com.
-Destinations: Canada, UK, USA, Australia, Germany, UAE.
-Their process (from their poster): Documentation, School Application, Secure Funding, Visa Application, Travel.
-Tagline: "Connecting talents, building futures."
-Built by BENCO (Bencollins, director). This is a concept draft to show the client on Friday, 4 Dec 2026. The client gave very little information, so some content is our proposal and must be confirmed with them.
+Bellaj Global Agency is a **recruitment and career agency** in Nairobi (client's own document, 15 Dec 2026, kept outside the repo in `../client-info/`). It places skilled, semi-skilled and senior staff in Kenya and abroad. Study abroad (from their first poster) is now a second page.
+Address: Luther Plaza, Ground Floor, Nyerere Road, Nairobi. Email bellajglobalagency@gmail.com.
+Phone: the poster says 0717 741 400, the new document says 0717 641 400. The site uses 0717 741 400 until the client confirms. To change it, replace both `0717 741 400` and `254717741400` in every .html and .js file, then remake images/og-jobs.jpg, which has the number in it.
+Tagline: "Connecting talents, building futures." Built by Bencollins; footer credit goes to RyanTech.
 
 ## Goal of the site
-Make Kenyan students and parents trust Bellaj and contact them. Every section ends in a WhatsApp chat or a call.
-The audience includes people who are not comfortable with the internet: keep big buttons (44px or more), plain words, high contrast, and no hidden tricks.
+Two kinds of visitor: people who need work, and employers who are hiring. Each must reach WhatsApp or a call quickly.
+Many visitors are not comfortable with the internet: big buttons (44px or more), plain words, high contrast, no hidden tricks.
+
+## Pages (round 5)
+- `index.html`: recruitment home. Styles in css/style.css plus css/home.css. Words in js/home-data.js, behaviour in js/home.js.
+  - Two doors: `body[data-mode]` is `work` or `hire`; elements with `data-for` show for one of them. `index.html#hiring` opens the employer side.
+  - Job picker: 8 areas, roles and Swahili or everyday search words (`also`) are in js/home-data.js. Picks go into one WhatsApp message and into the form.
+  - Section order: hero with badge and search, job picker, 5 steps, executive search, about, job scams, study abroad strip, FAQ, contact.
+- `study-abroad.html`: the old home page (countries, quiz, checklist). Words in js/data.js. The notes below about flags, quiz and checklist are about this page.
+- Roles are kinds of jobs, never "open jobs". Do not name countries they recruit for until the client lists them.
 
 ## Stack
 Plain HTML, CSS and JavaScript. No build step, no framework.
@@ -44,9 +50,10 @@ Everything loads locally (fonts, map data, libraries). Nothing is fetched from o
 - Keep the site working with no build step unless Bencollins asks to move it to React/Vite.
 - After a visual change, check it at 390px (phone), 820px (tablet), 1024px (iPad sideways) and 1440px (desktop).
 - Breakpoints in css/style.css: 1180px (menu moves into the menu button), 960px (tablet layout, Call + Chat dock), 760px (checklist stacks), 600px (phone layout, chat opens as a bottom sheet).
-- After changing CSS or JS, raise the ?v= number on their links in index.html so visitors get the new files.
+- After changing CSS or JS, raise the ?v= number on their links in index.html and study-abroad.html so visitors get the new files.
 
 ## Still to do
+0. Ask the client: the right phone number, their National Employment Authority (NEA) licence number, which countries they recruit for, what candidates pay, and whether study abroad stays.
 1. Formspree: replace YOUR_FORM_ID in index.html (Bencollins does this himself).
 2. Confirm with the client: that 0717 741 400 has WhatsApp, office hours, whether the first consultation is free, partner universities, licences, whether they also place people in jobs abroad, a Kiswahili version, and the domain name.
 3. Get the high-resolution graduate photo from the client (the cut-out is small).

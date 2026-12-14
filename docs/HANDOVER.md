@@ -180,3 +180,9 @@ Write the answers here after the meeting.
 - **Run:** open `index.html` in a browser, or right-click it in VS Code and choose "Open with Live Server".
 - **Check:** look at phone (390px), tablet (820px), iPad sideways (1024px) and desktop (1440px) after every visual change.
 - **Deploy:** Cloudflare Pages → Create project → upload this folder (no build command, output folder `/`).
+
+---
+
+## Round 5 (15 December 2026): recruitment first
+
+The client sent "Site Contents.docx": Bellaj is a recruitment agency. The home page was rebuilt around jobs and hiring, and the old home page became `study-abroad.html`. The address changed to Luther Plaza, Nyerere Road. See `CLAUDE.md` for how the new page works. Folder moved from Documents/LEWNTA to Documents/Bellaj/website.

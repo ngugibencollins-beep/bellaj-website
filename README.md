@@ -45,3 +45,16 @@ See `docs/HANDOVER.md`, section 8. In short: fixed layouts for tablets and iPads
 - Australia, Sydney: Caleb
 - Germany, Brandenburg Gate: Ricardo Gomez Angel
 - UAE, Dubai: Sirav Talwar
+
+Round 5 (job photos, also free Unsplash licence, downloaded 15 Dec 2026). The people are models, not Bellaj staff, workers or clients, so never give them names or quotes. Photo ids on images.unsplash.com:
+
+- worker.webp (hero, cut out) and share image: photo-1621905252507-b35492cc74b4
+- construction: photo-1621905251189-08b45d6a269e
+- hospitality: photo-1610851467843-fe4a65aea9c0
+- drivers: photo-1760944016370-0490373446f7
+- factory: photo-1681812508855-f7b04fefcd83
+- warehouse: photo-1586528116022-aeda1613c63d
+- farm: photo-1779029061507-164440d7fdd4
+- cleaning: photo-1580842402762-6f5868c17412
+- care: photo-1691139601099-932c01ec198b
+- executive: photo-1573164574511-73c773193279

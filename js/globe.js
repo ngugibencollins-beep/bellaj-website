@@ -1,7 +1,7 @@
 // ==========================================
 // BELLAJ GLOBAL AGENCY - HERO GLOBE
 // The logo's gold-on-blue globe, alive: routes fly from Nairobi
-// to the six study destinations. Pauses when off screen.
+// to the places listed in BELLAJ.countries. Pauses when off screen.
 // ==========================================
 {
   const canvas = document.getElementById("globe");
@@ -165,7 +165,7 @@
           ctx.beginPath();
           ctx.arc(d[0], d[1], 3.2 * dpr, 0, Math.PI * 2);
           ctx.fill();
-          label(r.name, d[0], d[1], "#ffffff", LABEL_POS[r.name]);
+          if (r.name) label(r.name, d[0], d[1], "#ffffff", LABEL_POS[r.name]);
         }
       });
 

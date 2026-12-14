@@ -381,7 +381,7 @@
 
   // Quick contact dock slides in once the hero buttons are out of view
   const quickbar = document.getElementById("quickbar");
-  const heroEl = document.querySelector(".hero-actions");
+  const heroEl = document.querySelector(".hero-call"); // always visible, whichever buttons are showing
   const updateDock = () => {
     if (!quickbar || !heroEl) return;
     quickbar.classList.toggle("show", heroEl.getBoundingClientRect().bottom < 0);
