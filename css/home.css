@@ -156,8 +156,7 @@ body[data-mode="work"].switched .hero-jobs [data-for="hire"], body[data-mode="hi
 .exec-in { position: relative; padding-top: 20px; }
 .exec .head { max-width: 820px; }
 .exec-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px clamp(28px, 4vw, 64px); text-align: center; }
-.exec-ico { width: 64px; height: 64px; margin: 0 auto 18px; display: grid; place-items: center; border-radius: 20px; background: rgba(247, 205, 91, .14); }
-.exec-ico svg { width: 32px; height: 32px; fill: var(--gold-light); }
+.exec-ico svg { width: 46px; height: 46px; margin: 0 auto 14px; fill: var(--gold-light); }
 .exec-list h3 { font-size: 21px; color: var(--gold-light); }
 .exec-list p { margin: 10px auto 0; max-width: 21em; color: #d6e0ff; }
 .exec-cta { margin-top: 52px; text-align: center; }
