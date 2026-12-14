@@ -22,6 +22,8 @@ Many visitors are not comfortable with the internet: big buttons (44px or more),
 
 ## Layout rules from Bencollins (15 Dec 2026)
 - Do not leave the right side of the screen empty on laptops. Content is up to 1400px wide; use the full width, or centre it.
+- Home hero: words in the middle, globe and badge on the left, worker on the right (from 1181px up; pictures go under the words on smaller screens). Pictures must never touch the words.
+- Contact: heading, four ways in a row, form in the middle, then the three next steps in a row.
 - Centre headings and groups such as executive search and the mission. Leave space only where it is needed.
 - The two start buttons must invite a tap: the chosen one is gold with a tick, the other is solid white. Anyone in the world should understand the page.
 
