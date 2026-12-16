@@ -38,19 +38,20 @@
   // ------------------------------------------
   // JOB PICKER
   // ------------------------------------------
-  const list = $("trades"), results = $("roleResults"), search = $("roleSearch"), clear = $("roleClear");
+  const list = $("trades"), results = $("roleResults"), search = $("q"), clear = $("roleClear");
   const tray = $("tray"), trayText = $("trayText"), traySend = $("traySend"), trayClear = $("trayClear"), roleField = $("fRole");
   const tick = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   const chip = (r) => `<button type="button" class="role" data-role="${esc(r)}" aria-pressed="${picked.includes(r)}"><span class="role-box">${tick}</span>${esc(r)}</button>`;
+  const thumb = (id) => `images/trades/${id}.webp`;
 
   list.innerHTML = DATA.trades.map((t) => `
     <div class="trade">
       <button type="button" class="trade-btn" id="tb-${t.id}" data-trade="${t.id}" aria-expanded="false" aria-controls="tp-${t.id}">
-        <img src="images/trades/${t.id}.webp" alt="" width="64" height="64" loading="lazy">
-        <span>${esc(t.name)}</span><i aria-hidden="true"></i>
+        <img src="${thumb(t.id)}" alt="" width="1000" height="700" loading="lazy">
+        <span class="trade-name">${esc(t.name)}</span><span class="trade-count" hidden></span>
       </button>
       <div class="trade-panel" id="tp-${t.id}" role="region" aria-labelledby="tb-${t.id}" hidden>
-        <img class="trade-photo" src="images/trades/${t.id}.webp" alt="${esc(t.alt)}" width="1000" height="700" loading="lazy">
+        <h3>${esc(t.name)}</h3>
         <div class="roles">${t.roles.map(chip).join("")}</div>
       </div>
     </div>`).join("");
@@ -60,9 +61,12 @@
       const on = b.dataset.trade === id;
       b.setAttribute("aria-expanded", String(on));
       $(b.getAttribute("aria-controls")).hidden = !on;
-      if (on && scroll) {
+      if (on && scroll) { // keep the photo you tapped, and its jobs, in view
         const y = b.getBoundingClientRect().top;
-        if (y < 90) window.scrollBy({ top: y - 100, behavior: "auto" });
+        const end = $(b.getAttribute("aria-controls")).getBoundingClientRect().bottom;
+        const low = innerHeight - (wide.matches ? 24 : 110);
+        const move = y < 96 ? y - 106 : Math.min(Math.max(end - low, 0), y - 106);
+        if (Math.abs(move) > 4) window.scrollBy({ top: move, behavior: reduce ? "auto" : "smooth" });
       }
     });
   }
@@ -96,20 +100,23 @@
     if (!on) return;
     const hits = find(q);
     const hiring = document.body.dataset.mode === "hire";
+    const back = `<button type="button" class="role-back" data-all>${hiring ? "Show all areas" : "Show all jobs"}</button>`;
     results.innerHTML = hits.length
-      ? `<h3>${hits.length === 1 ? "1 match" : `${hits.length} matches`} for “${esc(q)}”</h3><div class="roles">${hits.map(chip).join("")}</div>`
-      : `<h3>“${esc(q)}” is not on our list yet</h3><p>Ask us anyway. Add it to your message and we will tell you if we can help.</p><div class="roles">${chip(q)}</div>`;
+      ? `<h3>${hits.length === 1 ? "1 match" : `${hits.length} matches`} for “${esc(q)}”</h3><div class="roles">${hits.map(chip).join("")}</div>${back}`
+      : `<h3>“${esc(q)}” is not on our list yet</h3><p>Ask us anyway. Add it to your message and we will tell you if we can help.</p><div class="roles">${chip(q)}</div>${back}`;
     results.setAttribute("aria-label", hiring ? "Matching staff" : "Matching jobs");
   }
   search.addEventListener("input", runSearch);
   clear.addEventListener("click", () => { search.value = ""; runSearch(); search.focus(); });
+  results.addEventListener("click", (e) => { if (e.target.closest("[data-all]")) { search.value = ""; runSearch(); $("roles").scrollIntoView(); } });
 
   // The big search box under the hero hands over to the picker
   const heroForm = $("heroSearch");
   const jump = (q) => {
     search.value = q;
     runSearch();
-    $("roles").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+    // laptops keep the search box in view; phones go straight to the answers
+    (wide.matches || results.hidden ? $("roles") : results).scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
   };
   heroForm.addEventListener("submit", (e) => { e.preventDefault(); jump(heroForm.elements.q.value); });
   heroForm.addEventListener("click", (e) => { const b = e.target.closest("[data-q]"); if (b) jump(b.dataset.q); });
@@ -129,6 +136,12 @@
   });
 
   function updateTray() {
+    // each photo shows how many of its jobs you have picked
+    DATA.trades.forEach((t) => {
+      const n = t.roles.filter((r) => picked.includes(r)).length, c = list.querySelector(`#tb-${t.id} .trade-count`);
+      c.hidden = !n;
+      c.textContent = `${n} picked`;
+    });
     const hiring = document.body.dataset.mode === "hire";
     tray.classList.toggle("show", picked.length > 0);
     tray.inert = picked.length === 0;
@@ -161,6 +174,10 @@
       }, 260);
     }, 3400);
   }
+
+  // "Your question is not here?" sits beside the last question
+  const faqMore = document.querySelector(".faq-more"), faqList = $("faqList");
+  if (faqMore && faqList) faqList.append(faqMore);
 
   setMode(location.hash === "#hiring" ? "hire" : "work");
 }

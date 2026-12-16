@@ -83,13 +83,16 @@ body[data-mode="work"].switched .hero-jobs [data-for="hire"], body[data-mode="hi
   padding: 18px 24px; border-radius: 22px; background: var(--white); color: var(--ink); box-shadow: var(--shadow);
 }
 .finder label { font: 600 20px/1.25 var(--head); }
-.finder-box { display: flex; gap: 8px; }
-.finder input, .role-search input {
+.finder-box { display: flex; gap: 8px; position: relative; }
+.finder input::-webkit-search-cancel-button { display: none; }
+.finder-clear { position: absolute; right: 122px; top: 5px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; display: grid; place-items: center; cursor: pointer; }
+.finder-clear svg { width: 22px; height: 22px; fill: none; stroke: var(--royal); stroke-width: 2.6; stroke-linecap: round; }
+.finder input {
   flex: 1; width: 100%; min-height: 54px; padding: 10px 18px; border-radius: 14px; border: 2px solid #b9c6e4; background: var(--white);
   font: 500 17px/1.3 var(--body); color: var(--ink); -webkit-appearance: none; appearance: none;
 }
-.finder input::placeholder, .role-search input::placeholder { color: #5b6889; }
-.finder input:focus, .role-search input:focus { border-color: var(--royal); outline: 3px solid rgba(20, 66, 200, .18); outline-offset: 0; }
+.finder input::placeholder { color: #5b6889; }
+.finder input:focus { border-color: var(--royal); outline: 3px solid rgba(20, 66, 200, .18); outline-offset: 0; }
 .finder .btn { border-radius: 14px; }
 .finder-try { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 15px; color: var(--muted); }
 .finder-try button {
@@ -98,49 +101,52 @@ body[data-mode="work"].switched .hero-jobs [data-for="hire"], body[data-mode="hi
 }
 .finder-try button:hover { text-decoration-color: currentColor; }
 
-/* ---------- Job picker ---------- */
-.roles-top { margin-bottom: 44px; }
-.roles-top .head { margin-bottom: 26px; }
+/* ---------- Job picker ----------
+   Photo tiles. Tap one and its jobs open right under that row (dense grid fills the gaps). */
 .head p { text-wrap: balance; }
-.roles-top .role-search { max-width: 680px; margin: 0 auto; }
-#roles { padding-top: calc(clamp(64px, 8vw, 112px) + 56px); }
-.role-search { position: relative; display: flex; align-items: center; }
-.role-search svg { position: absolute; left: 18px; width: 22px; height: 22px; fill: var(--royal); pointer-events: none; }
-.role-search input { padding-left: 52px; padding-right: 84px; }
-.role-search input::-webkit-search-cancel-button { display: none; }
-.role-search button { position: absolute; right: 6px; min-height: 44px; padding: 8px 14px; border: 0; background: none; color: var(--royal); font: 700 16px var(--body); cursor: pointer; }
-
-.trades { display: grid; grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); column-gap: clamp(24px, 4vw, 56px); grid-auto-rows: min-content; }
+#roles { padding-top: calc(clamp(56px, 6vw, 88px) + 52px); scroll-margin-top: 52px; }
+#steps { padding-top: clamp(64px, 8vw, 112px); }
+.trades { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-flow: row dense; gap: 18px; }
 .trade { display: contents; }
 .trade-btn {
-  grid-column: 1; display: flex; align-items: center; gap: 16px; width: 100%; min-height: 72px; padding: 8px 14px 8px 8px;
-  border: 0; border-radius: 18px; background: transparent; color: var(--ink); text-align: left; cursor: pointer;
-  font: 600 17px/1.3 var(--head); transition: background-color .2s ease, color .2s ease;
+  position: relative; display: block; width: 100%; aspect-ratio: 16 / 10; padding: 0; border: 0; border-radius: 22px; overflow: hidden; isolation: isolate;
+  background: var(--royal-ink); color: var(--white); text-align: left; cursor: pointer; transition: transform .15s ease;
 }
-.trade-btn img { width: 56px; height: 56px; border-radius: 14px; object-fit: cover; flex: none; }
-.trade-btn span { flex: 1; }
-.trade-btn:hover { background: var(--ice); }
-.trade-btn[aria-expanded="true"] { background: var(--royal); color: var(--white); }
-.trade-btn i { display: none; }
-.trade-panel { grid-column: 2; grid-row: 1 / span 9; }
-.trade-photo { width: 100%; height: clamp(220px, 25vw, 330px); object-fit: cover; object-position: 50% 30%; border-radius: 26px; margin-bottom: 24px; }
-.roles { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.trade-btn img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: transform .5s var(--ease-out); }
+.trade-btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(4, 18, 72, .02) 30%, rgba(4, 18, 72, .62) 66%, rgba(4, 18, 72, .94)); }
+#tb-factory img { object-position: 50% 80%; }
+.trade-btn:hover img { transform: scale(1.05); }
+.trade-btn:active { transform: scale(.98); }
+.trade-name { position: absolute; left: 18px; right: 58px; bottom: 16px; font: 600 18px/1.25 var(--head); }
+/* round plus that becomes a minus */
+.trade-btn::after {
+  content: ""; position: absolute; right: 14px; bottom: 14px; width: 34px; height: 34px; border-radius: 50%;
+  background: linear-gradient(var(--royal), var(--royal)) 50% / 14px 2.6px no-repeat, linear-gradient(var(--royal), var(--royal)) 50% / 2.6px 14px no-repeat, var(--white);
+}
+.trade-btn[aria-expanded="true"] { box-shadow: 0 0 0 4px var(--white), 0 0 0 8px var(--gold); }
+.trade-btn[aria-expanded="true"]::after { background: linear-gradient(var(--ink), var(--ink)) 50% / 14px 2.6px no-repeat, var(--gold-light); }
+.trade-count { position: absolute; left: 12px; top: 12px; padding: 6px 12px; border-radius: 99px; background: var(--gold-light); color: var(--ink); font: 700 15px/1.2 var(--body); }
+.trade-panel { grid-column: 1 / -1; padding: 28px clamp(20px, 3vw, 44px) 34px; border-radius: 26px; background: var(--ice); text-align: center; animation: swapIn .3s var(--ease-out); }
+.trade-panel h3 { margin-bottom: 20px; font-size: 24px; color: var(--royal); }
+.roles { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 1160px; margin: 0 auto; }
 .role {
-  display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 10px 18px 10px 12px; border-radius: 14px;
-  border: 2px solid #c6d2ec; background: var(--white); color: var(--ink); font: 600 16px/1.25 var(--body); text-align: left; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 12px 22px 12px 14px; border-radius: 99px;
+  border: 2px solid #b9c8ea; background: var(--white); color: var(--ink); font: 600 17px/1.25 var(--body); text-align: left; cursor: pointer;
   transition: background-color .15s ease, border-color .15s ease, transform .15s ease;
 }
 .role:hover { border-color: var(--royal); }
 .role:active { transform: scale(.97); }
-.role-box { width: 24px; height: 24px; border-radius: 7px; border: 2px solid #9fb0d8; display: grid; place-items: center; flex: none; background: var(--white); }
-.role-box svg { width: 16px; height: 16px; fill: none; stroke: var(--ink); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
-.role[aria-pressed="true"] { background: #fff4d3; border-color: var(--gold); }
-.role[aria-pressed="true"] .role-box { background: var(--gold-light); border-color: var(--gold-deep); }
+.role-box { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #8fa3d3; display: grid; place-items: center; flex: none; background: var(--white); }
+.role-box svg { width: 18px; height: 18px; fill: none; stroke: var(--gold-light); stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+/* Picked jobs turn gold with a tick, the same as the two big buttons at the top */
+.role[aria-pressed="true"] { background: linear-gradient(180deg, #ffdb70, #f2b62e); border-color: #e2a51f; }
+.role[aria-pressed="true"] .role-box { background: var(--ink); border-color: var(--ink); }
 .role[aria-pressed="true"] .role-box svg { opacity: 1; }
-.role-results { min-height: 260px; }
-.role-results h3 { margin-bottom: 16px; }
-.role-results p { color: var(--muted); margin: -6px 0 16px; }
-.role-note { margin-top: 32px; color: var(--muted); font-size: 16px; text-align: center; }
+.role-results { scroll-margin-top: 8px; padding: 32px clamp(20px, 3vw, 44px); border-radius: 26px; background: var(--ice); text-align: center; }
+.role-results h3 { margin-bottom: 20px; font-size: 24px; color: var(--royal); }
+.role-results p { color: var(--muted); margin: -8px 0 18px; }
+.role-back { margin-top: 18px; min-height: 48px; padding: 8px 14px; border: 0; background: none; color: var(--royal); font: 700 17px var(--body); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.role-note { margin: 30px auto 0; max-width: 46em; color: var(--muted); font-size: 16px; text-align: center; text-wrap: balance; }
 
 /* What you picked, ready to send */
 .tray {
@@ -175,22 +181,35 @@ body[data-mode="work"].switched .hero-jobs [data-for="hire"], body[data-mode="hi
 .about-big { font-size: clamp(34px, 5vw, 72px); line-height: 1.06; letter-spacing: -.035em; color: var(--royal); max-width: 17em; margin: 0 auto; }
 .about-lead { max-width: 46em; margin: 26px auto 0; font-size: 19px; color: var(--muted); }
 .about-three { display: grid; grid-template-columns: 1fr 1.18fr 1fr; align-items: center; gap: clamp(20px, 3vw, 44px); margin: 56px 0; }
+.about-three p, .exec-list p, .about-lead { text-wrap: balance; }
 .about-three p { margin-top: 12px; font-size: 18px; color: var(--muted); }
 .about-three h3 { font-size: 24px; }
 .about-mission { padding: clamp(32px, 3.6vw, 52px) clamp(24px, 3vw, 44px); border-radius: 28px; background: var(--royal); color: var(--white); }
 .about-mission h3 { color: var(--gold-light); font-size: 28px; }
 .about-mission p { color: var(--white); font-size: 19px; }
-.about-do { font-size: 24px; margin-bottom: 20px; }
-.about-services { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 34px; }
-.about-services li { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 18px; line-height: 1.4; text-align: left; }
-.about-services svg { width: 24px; height: 24px; padding: 3px; border-radius: 50%; background: var(--gold-light); fill: var(--ink); flex: none; }
+/* What we do: one photo card for each kind of visitor */
+.do-head { margin: clamp(64px, 7vw, 96px) 0 34px; }
+.do-head p { margin: 14px auto 0; max-width: 34em; font-size: 18px; color: var(--muted); text-wrap: balance; }
+.do-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2vw, 28px); text-align: left; }
+.do { display: flex; flex-direction: column; border-radius: 28px; overflow: hidden; background: var(--ice); }
+.do img { width: 100%; height: clamp(190px, 19vw, 300px); object-fit: cover; object-position: 50% 40%; }
+.do-hire img { object-position: 50% 92%; }
+.do h3 { padding: 30px clamp(22px, 2.6vw, 40px) 0; font-size: clamp(24px, 2.1vw, 30px); }
+.do ul { list-style: none; margin: 20px 0 28px; padding: 0 clamp(22px, 2.6vw, 40px); display: grid; gap: 18px; }
+.do li { display: flex; align-items: center; gap: 16px; font: 600 18px/1.35 var(--body); }
+.do li svg { width: 30px; height: 30px; fill: var(--royal); flex: none; }
+.do .btn { margin: auto clamp(22px, 2.6vw, 40px) 34px; align-self: flex-start; }
+.do-hire { background: var(--royal); color: var(--white); }
+.do-hire li svg { fill: var(--gold-light); }
 
-.about-slogan { margin-top: 48px; font: 700 clamp(22px, 2.5vw, 34px)/1.25 var(--head); letter-spacing: -.02em; color: var(--royal); text-wrap: balance; }
+.about-slogan { margin-top: clamp(48px, 5vw, 72px); font: 700 clamp(22px, 2.5vw, 34px)/1.25 var(--head); letter-spacing: -.02em; color: var(--royal); text-wrap: balance; }
 
 /* Questions sit in two columns when there is room */
 @media (min-width: 961px) {
   .faq { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 14px; }
-  .faq details:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .faq .faq-more { margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 8px 8px 20px; min-height: 68px; border-radius: 18px; background: #d9e4fd; text-align: left; }
+  .faq .faq-more p { margin: 0; font-size: 17px; }
+  .faq .faq-more .btn { min-height: 48px; padding: 10px 20px; font-size: 16px; border-radius: 14px; flex: none; }
 }
 
 /* ---------- Study abroad: the only gold field on the page ---------- */
@@ -236,23 +255,13 @@ body[data-mode="work"].switched .hero-jobs [data-for="hire"], body[data-mode="hi
 /* ---------- Tablets and phones ---------- */
 @media (max-width: 1180px) {
   .finder { grid-template-columns: minmax(0, 1fr); }
-  #roles { padding-top: calc(clamp(64px, 8vw, 112px) + 100px); }
+  #roles { padding-top: calc(clamp(56px, 6vw, 88px) + 96px); scroll-margin-top: 96px; }
 }
 @media (max-width: 960px) {
   .hero-jobs .hero-stage { margin-top: 0; }
-  .trades { grid-template-columns: minmax(0, 1fr); }
-  .trade { display: block; border-bottom: 1px solid var(--line); }
-  .trade-btn { padding: 12px 4px; border-radius: 0; }
-  .trade-btn:hover { background: none; }
-  .trade-btn[aria-expanded="true"] { background: none; color: var(--royal); }
-  .trade-btn i { display: block; position: relative; width: 36px; height: 36px; border-radius: 50%; background: var(--ice); flex: none; }
-  .trade-btn i::before, .trade-btn i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 2.5px; border-radius: 2px; background: var(--royal); transform: translate(-50%, -50%); }
-  .trade-btn i::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .25s ease; }
-  .trade-btn[aria-expanded="true"] i::after { transform: translate(-50%, -50%); }
-  .trade-panel { padding: 4px 0 24px; }
-  .trade-photo { height: clamp(180px, 42vw, 320px); border-radius: 20px; margin-bottom: 16px; }
+  .trades { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .trade-btn { aspect-ratio: 16 / 9; }
   .tray { bottom: calc(96px + env(safe-area-inset-bottom)); }
-  .roles-top { margin-bottom: 20px; }
   .exec-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .about-three { grid-template-columns: minmax(0, 1fr); gap: 32px; margin: 44px 0; }
   .about-mission { order: -1; }
@@ -268,18 +277,48 @@ body[data-mode="work"].switched .hero-jobs [data-for="hire"], body[data-mode="hi
   .finder-box .btn { padding: 12px 16px; }
   .finder-try { gap: 0 2px; font-size: 0; }
   .finder-try button { padding: 8px 12px 8px 0; }
-  .roles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .role { font-size: 15.5px; padding: 10px; gap: 8px; min-height: 60px; }
-  .about-services { display: grid; justify-content: stretch; gap: 14px; }
-  .about-services li { display: flex; }
+  .trades { gap: 12px; }
+  .trade-btn { aspect-ratio: 1 / .92; border-radius: 20px; }
+  .trade-name { left: 12px; right: 12px; bottom: 12px; font-size: 16px; hyphens: manual; }
+  .trade-btn::after { top: 10px; right: 10px; bottom: auto; }
+  .trade-count { left: 10px; top: 10px; }
+  .trade-panel, .role-results { padding: 22px 14px 24px; border-radius: 22px; }
+  .trade-panel h3, .role-results h3 { font-size: 21px; margin-bottom: 16px; }
+  .roles { gap: 9px; }
+  .role { font-size: 16px; min-height: 52px; padding: 10px 16px 10px 10px; gap: 10px; }
+  .finder-clear { right: 104px; }
+  .do-grid { grid-template-columns: minmax(0, 1fr); }
+  .do li { font-size: 17px; gap: 14px; }
+  .do .btn { align-self: stretch; }
   /* One slim line: tapping a job again removes it, so no Clear button here */
   .tray { padding: 8px 8px 8px 18px; }
   .tray > button { display: none; }
   .tray .btn { padding: 12px 18px; }
   .tray .btn .more { display: none; }
-  .exec-list { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  /* icon beside the words, so six services stay short on a phone */
+  .exec-list { grid-template-columns: minmax(0, 1fr); gap: 26px; text-align: left; }
+  .exec-list li { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 18px; }
+  .exec-ico { grid-row: span 2; }
+  .exec-ico svg { width: 36px; height: 36px; margin: 0; }
+  .exec-list h3 { font-size: 19px; }
+  .exec-list p { margin: 4px 0 0; max-width: none; }
   .study-in { grid-template-columns: 116px minmax(0, 1fr); gap: 18px; }
   .study h2 { font-size: 24px; }
   .study p { font-size: 16.5px; margin: 10px 0 18px; }
   .study .btn { padding: 12px 18px; font-size: 16px; }
+}
+/* Very small phones, and tablets where four photos are narrow */
+@media (max-width: 370px) {
+  .trade-name { font-size: 14.5px; left: 10px; right: 8px; }
+  .chips-3 span { font-size: 13px; letter-spacing: -.02em; }
+}
+@media (min-width: 961px) and (max-width: 1100px) {
+  .trade-name { font-size: 16px; left: 14px; right: 52px; }
+}
+@media (max-width: 345px) {
+  #roles { scroll-margin-top: 124px; }
+  .chips-3 span { white-space: normal; text-align: center; }
+}
+@media (min-width: 1181px) {
+  .hero-jobs .hero-lead { max-width: 27em; }
 }

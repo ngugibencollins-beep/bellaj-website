@@ -67,3 +67,11 @@ Everything loads locally (fonts, map data, libraries). Nothing is fetched from o
 4. Optional: free student and campus photos for the 5 steps.
 5. Before launch: make og:image a full web address once the domain is known; add a sitemap and the Google Business link. (Share image, home-screen icon and structured data are done.)
 6. Ask the client for office hours and whether the first consultation is free.
+
+## Styling round, 16 Dec 2026 (Bencollins: "style it better, and easy to use")
+
+- One search box only (under the hero). It filters the job picker live. Do not add a second one.
+- Job picker = 8 photo tiles; tapping one opens its jobs right under that row. Picked jobs turn gold with a tick, and the tile shows "2 picked".
+- "What we do" = two photo cards, "If you need work" and "If you are hiring". All 7 services from the client's document are there.
+- Footer: logo, then the tagline big in white and gold, the plane line, then 4 short columns. The cut-off BELLAJ was removed because he said the footer was badly styled. Same footer on both pages.
+- Phones: executive search shows the icon beside the words, so the page stays short.
