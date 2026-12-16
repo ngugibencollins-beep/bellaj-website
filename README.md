@@ -35,7 +35,7 @@ Plain HTML, CSS and JavaScript. No build step. Open `index.html` in a browser, o
 
 ## What changed in round 4
 
-See `docs/HANDOVER.md`, section 8. In short: fixed layouts for tablets and iPads, a new chat helper that leads to WhatsApp, "money to show" for each country, 2 more documents, 3 more FAQs, and link-preview and search details.
+Fixed layouts for tablets and iPads, a new chat helper that leads to WhatsApp, "money to show" for each country, 2 more documents, 3 more FAQs, and link-preview and search details.
 
 ## Photo credits (free Unsplash licence)
 
