@@ -16,7 +16,7 @@ Many visitors are not comfortable with the internet: big buttons (44px or more),
 - `index.html`: recruitment home. Styles in css/style.css plus css/home.css. Words in js/home-data.js, behaviour in js/home.js.
   - Two doors: `body[data-mode]` is `work` or `hire`; elements with `data-for` show for one of them. `index.html#hiring` opens the employer side.
   - Job picker: 8 areas, roles and Swahili or everyday search words (`also`) are in js/home-data.js. Picks go into one WhatsApp message and into the form.
-  - Section order: hero with badge and search, job picker, 5 steps, executive search, about, job scams, study abroad strip, FAQ, contact.
+  - Section order: hero with badge and search, job picker, job scams, 5 steps, executive search, about, study abroad strip, FAQ, contact.
 - `study-abroad.html`: the old home page (countries, quiz, checklist). Words in js/data.js. The notes below about flags, quiz and checklist are about this page.
 - Roles are kinds of jobs, never "open jobs". Do not name countries they recruit for until the client lists them.
 
@@ -75,3 +75,4 @@ Everything loads locally (fonts, map data, libraries). Nothing is fetched from o
 - "What we do" = two photo cards, "If you need work" and "If you are hiring". All 7 services from the client's document are there.
 - Footer: logo, then the tagline big in white and gold, the plane line, then 4 short columns. The cut-off BELLAJ was removed because he said the footer was badly styled. Same footer on both pages.
 - Phones: executive search shows the icon beside the words, so the page stays short.
+- Trust (he wants any stranger to trust the site): office address with directions in the hero, scam checks straight after the job picker. Only real facts, never invented reviews or numbers.

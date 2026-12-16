@@ -76,6 +76,12 @@ body[data-mode="work"].switched .hero-jobs [data-for="hire"], body[data-mode="hi
 .badge .badge-logo { width: 72px; aspect-ratio: auto; margin: 0 auto; border-radius: 0; }
 @keyframes sway { 0%, 100% { transform: rotate(-2.4deg); } 50% { transform: rotate(2.4deg); } }
 
+/* A real address near the top: the first thing careful people look for */
+.hero-office { margin-top: 4px; color: #e3eaff; font-size: 16px; text-align: center; }
+.hero-office svg { display: inline-block; width: 20px; height: 20px; margin-right: 6px; vertical-align: -4px; fill: var(--gold-light); }
+.hero-office a { display: inline-block; padding: 8px 0; font-weight: 700; color: var(--white); text-decoration-color: rgba(255, 255, 255, .5); text-underline-offset: 4px; }
+.safe-link { display: inline-block; margin-top: 8px; padding: 10px 0; font-weight: 700; color: var(--gold-light); text-underline-offset: 4px; }
+
 /* Big search box, half over the next section */
 .finder {
   position: relative; z-index: 5; max-width: 1400px; margin: 8px auto 0; transform: translateY(50%);
@@ -268,6 +274,7 @@ body[data-mode="work"].switched .hero-jobs [data-for="hire"], body[data-mode="hi
   .doors { max-width: none; }
 }
 @media (max-width: 600px) {
+  .safe-link { grid-column: 2; justify-self: start; margin-top: 2px; }
   .doors { gap: 10px; }
   .doors button { flex-direction: column; gap: 8px; padding: 16px 8px 14px; text-align: center; position: relative; }
   .doors b { font-size: 18px; }
