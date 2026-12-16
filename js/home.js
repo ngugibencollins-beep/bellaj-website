@@ -42,7 +42,7 @@
   const tray = $("tray"), trayText = $("trayText"), traySend = $("traySend"), trayClear = $("trayClear"), roleField = $("fRole");
   const tick = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   const chip = (r) => `<button type="button" class="role" data-role="${esc(r)}" aria-pressed="${picked.includes(r)}"><span class="role-box">${tick}</span>${esc(r)}</button>`;
-  const thumb = (id) => `images/trades/${id}.webp`;
+  const thumb = (id) => `images/trades/${id}.webp?v=2`;
 
   list.innerHTML = DATA.trades.map((t) => `
     <div class="trade">
@@ -161,14 +161,14 @@
   if (badge && !reduce) {
     const img = badge.querySelector("img"), role = badge.querySelector("b");
     const show = [["construction", "Electrician"], ["hospitality", "Baker"], ["drivers", "Truck driver"], ["care", "Care assistant"], ["warehouse", "Warehouse team"], ["farm", "Farm worker"]];
-    show.slice(1).forEach(([id]) => { new Image().src = `images/trades/${id}.webp`; });
+    show.slice(1).forEach(([id]) => { new Image().src = `images/trades/${id}.webp?v=2`; });
     let i = 0;
     setInterval(() => {
       if (document.hidden || window.scrollY > window.innerHeight) return;
       i = (i + 1) % show.length;
       badge.classList.add("flip");
       setTimeout(() => {
-        img.src = `images/trades/${show[i][0]}.webp`;
+        img.src = `images/trades/${show[i][0]}.webp?v=2`;
         role.textContent = show[i][1];
         badge.classList.remove("flip");
       }, 260);

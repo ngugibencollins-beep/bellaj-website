@@ -51,10 +51,10 @@ Round 5 (job photos, also free Unsplash licence, downloaded 15 Dec 2026). The pe
 - worker.webp (hero, cut out) and share image: photo-1621905252507-b35492cc74b4
 - construction: photo-1621905251189-08b45d6a269e
 - hospitality: photo-1610851467843-fe4a65aea9c0
-- drivers: photo-1760944016370-0490373446f7
-- factory: photo-1681812508855-f7b04fefcd83
-- warehouse: photo-1586528116022-aeda1613c63d
+- drivers: photo-1735423491073-650296b69330 (added 16 Dec 2026)
+- factory: photo-1787672357491-d43acdf974cb (added 16 Dec 2026)
+- warehouse: photo-1790690332584-37cd6a21e58c (added 16 Dec 2026)
 - farm: photo-1779029061507-164440d7fdd4
-- cleaning: photo-1580842402762-6f5868c17412
+- cleaning: photo-1758273238738-9410f7e9d53c (added 16 Dec 2026)
 - care: photo-1691139601099-932c01ec198b
 - executive: photo-1573164574511-73c773193279

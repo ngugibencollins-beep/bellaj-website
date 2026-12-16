@@ -76,3 +76,4 @@ Everything loads locally (fonts, map data, libraries). Nothing is fetched from o
 - Footer: logo, then the tagline big in white and gold, the plane line, then 4 short columns. The cut-off BELLAJ was removed because he said the footer was badly styled. Same footer on both pages.
 - Phones: executive search shows the icon beside the words, so the page stays short.
 - Trust (he wants any stranger to trust the site): office address with directions in the hero, scam checks straight after the job picker. Only real facts, never invented reviews or numbers.
+- Photos: mostly African people, so visitors trust the site (Bencollins, 16 Dec 2026). No photos that show another company's logo.
